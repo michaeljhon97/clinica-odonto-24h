@@ -49,14 +49,28 @@ document.addEventListener('DOMContentLoaded', () => {
   });
 
   // Google Ads Conversion Tracking (WhatsApp Clicks)
-  const whatsappLinks = document.querySelectorAll('a[href*="api.whatsapp.com"]');
+  const whatsappLinks = document.querySelectorAll('a[href*="api.whatsapp.com"], a[href*="wa.me"]');
   whatsappLinks.forEach(link => {
     link.addEventListener('click', () => {
       if (typeof gtag === 'function') {
         gtag('event', 'conversion', {
-            'send_to': 'AW-18434743511/Y5k5CL-d6PQcENe5r9ZE',
-            'value': 0.0,
-            'currency': 'BRL'
+          'send_to': 'AW-18434743511/Y5k5CL-d6PQcENe5r9ZE',
+          'value': 0.0,
+          'currency': 'BRL'
+        });
+      }
+    });
+  });
+
+  // Google Ads Conversion Tracking (Clique no Telefone do Site)
+  const phoneLinks = document.querySelectorAll('a[href^="tel:"]');
+  phoneLinks.forEach(link => {
+    link.addEventListener('click', () => {
+      if (typeof gtag === 'function') {
+        gtag('event', 'conversion', {
+          'send_to': 'AW-18434743511/zvn6CPfdu8UdENe5r9ZE',
+          'value': 0.0,
+          'currency': 'BRL'
         });
       }
     });
